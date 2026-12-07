@@ -72,7 +72,6 @@ SITE.slider = el => {
 
 addEventListener("DOMContentLoaded", () => {
   $$(".slider .slides, .trio .ph, .wview").forEach(el => el.classList.add("mask"));
-  $$(".stats>div, .pillars>div, .why-grid>div").forEach(el => el.dataset.tilt = "");
   SITE.reveal();
   $$(".slider").forEach(SITE.slider);
   SITE.update();
@@ -104,20 +103,4 @@ addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(run);
     })();
   }
-  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  /* magnetic buttons */
-  $$(".btn, .s-btn").forEach(b => {
-    b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
-    b.addEventListener("mouseleave", () => b.style.transform = "");
-  });
-  /* 3D tilt */
-  document.addEventListener("mousemove", e => {
-    const t = e.target.closest("[data-tilt]"); if (!t) return;
-    const r = t.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-    t.style.transform = `perspective(1000px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) scale(1.015)`;
-  });
-  document.addEventListener("mouseout", e => { const t = e.target.closest("[data-tilt]"); if (t && !t.contains(e.relatedTarget)) t.style.transform = ""; });
-  /* hero mouse parallax */
-  const hw = $(".hero .wrap");
-  if (hw) $(".hero").addEventListener("mousemove", e => { hw.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px,${(e.clientY / innerHeight - .5) * -10}px)`; });
 });
