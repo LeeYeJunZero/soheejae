@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 테이블 스튜디오 | 소희재 프리미엄 수제 우드슬랩</title>
+<meta name="description" content="내 공간 크기를 입력하고, 수종과 사이즈, 다리 디자인을 골라 소희재 우드슬랩 테이블을 3D로 미리 놓아보세요.">
+<meta name="theme-color" content="#14110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css?v=6">
+<!-- 버전 고정: three-gpu-pathtracer 0.0.30은 three >=0.187, three-mesh-bvh 0.10.x 필요 -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+  "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+  "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "three-gpu-pathtracer/webgpu": "https://esm.sh/three-gpu-pathtracer@0.0.30/webgpu?external=three&deps=three-mesh-bvh@0.10.0"
+} }
+</script>
+</head>
+<body class="studio-page">
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+
+<header class="solid">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>소희재</b><i>SOHEEJAE</i></a>
+    <nav id="nav">
+      <a href="index.html#about">브랜드</a>
+      <a href="index.html#craft">수제작</a>
+      <a href="index.html#woods">수종</a>
+      <a href="index.html#works">작업 사례</a>
+      <a href="studio.html" aria-current="page">3D 스튜디오</a>
+      <a href="index.html#contact">문의</a>
+    </nav>
+    <button class="menu-btn" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="studio">
+  <section class="stage" aria-label="3D 미리보기">
+    <canvas id="view" aria-label="테이블 3D 미리보기. 드래그로 회전, 휠로 확대"></canvas>
+    <div class="labels" aria-hidden="true"></div>
+    <div class="stage-hud">
+      <span class="en">Live Preview</span>
+      <span class="hint">드래그 회전 · 휠/핀치 확대 · 우클릭 이동</span>
+    </div>
+    <div class="stage-tools">
+      <button type="button" data-view="front">정면</button>
+      <button type="button" data-view="top">위에서</button>
+      <button type="button" data-view="corner">코너</button>
+      <label class="tog"><input type="checkbox" id="dims" checked> 치수</label>
+    </div>
+    <div class="stage-msg" hidden></div>
+  </section>
+
+  <aside class="panel">
+    <form id="cfg" autocomplete="off">
+      <div class="panel-head">
+        <p class="eyebrow">My Table Studio</p>
+        <h1>내 공간에<br><em>미리 놓아보기</em></h1>
+        <p class="lead">공간 크기를 입력하고, 수종과 디자인을 고르면 소희재 수제 우드슬랩 테이블을 3D로 확인할 수 있습니다.</p>
+      </div>
+
+      <fieldset>
+        <legend><i>01</i>공간</legend>
+        <div class="field"><label for="roomW">방 가로</label><input type="range" id="roomW" name="roomW" min="2.4" max="9" step="0.1" value="4.5"><output data-for="roomW" data-unit="m"></output></div>
+        <div class="field"><label for="roomD">방 세로</label><input type="range" id="roomD" name="roomD" min="2.4" max="9" step="0.1" value="3.8"><output data-for="roomD" data-unit="m"></output></div>
+        <div class="field"><label for="roomH">천장 높이</label><input type="range" id="roomH" name="roomH" min="2.3" max="3.4" step="0.05" value="2.4"><output data-for="roomH" data-unit="m"></output></div>
+        <div class="choice"><span>바닥</span>
+          <label><input type="radio" name="floor" value="oak" checked><b>오크 마루</b></label>
+          <label><input type="radio" name="floor" value="tile"><b>포세린 타일</b></label>
+          <label><input type="radio" name="floor" value="concrete"><b>콘크리트</b></label>
+        </div>
+        <div class="choice"><span>벽</span>
+          <label><input type="radio" name="wall" value="white" checked><b>웜 화이트</b></label>
+          <label><input type="radio" name="wall" value="greige"><b>그레이지</b></label>
+          <label><input type="radio" name="wall" value="sage"><b>세이지</b></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>02</i>가구 크기</legend>
+        <div class="choice"><span>종류</span>
+          <label><input type="radio" name="type" value="dining" checked><b>다이닝 테이블</b></label>
+          <label><input type="radio" name="type" value="living"><b>거실 테이블</b></label>
+          <label><input type="radio" name="type" value="bench"><b>벤치</b></label>
+        </div>
+        <div class="field"><label for="len">길이</label><input type="range" id="len" name="len" min="800" max="3600" step="50" value="2400"><output data-for="len" data-unit="mm"></output></div>
+        <div class="field"><label for="wid">폭</label><input type="range" id="wid" name="wid" min="350" max="1200" step="10" value="900"><output data-for="wid" data-unit="mm"></output></div>
+        <div class="field"><label for="hgt">높이</label><input type="range" id="hgt" name="hgt" min="350" max="780" step="10" value="740"><output data-for="hgt" data-unit="mm"></output></div>
+        <div class="field"><label for="thk">상판 두께</label><input type="range" id="thk" name="thk" min="30" max="100" step="5" value="50"><output data-for="thk" data-unit="mm"></output></div>
+        <label class="tog"><input type="checkbox" name="chairs" checked> 의자 함께 배치</label>
+        <p class="fit" role="status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>03</i>원목 · 디자인</legend>
+        <div class="swatches" role="radiogroup" aria-label="수종"></div>
+        <div class="choice"><span>엣지</span>
+          <label><input type="radio" name="edge" value="live" checked><b>라이브엣지</b></label>
+          <label><input type="radio" name="edge" value="straight"><b>직선 엣지</b></label>
+        </div>
+        <div class="choice"><span>다리</span>
+          <label><input type="radio" name="leg" value="v" checked><b>V 레그</b></label>
+          <label><input type="radio" name="leg" value="box"><b>ㅁ자 프레임</b></label>
+          <label><input type="radio" name="leg" value="trap"><b>사다리꼴</b></label>
+          <label><input type="radio" name="leg" value="slab"><b>원목 통다리</b></label>
+        </div>
+        <div class="choice"><span>다리 마감</span>
+          <label><input type="radio" name="legc" value="black" checked><b>매트 블랙</b></label>
+          <label><input type="radio" name="legc" value="brass"><b>브라스</b></label>
+          <label><input type="radio" name="legc" value="white"><b>화이트</b></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="out">
+        <legend><i>04</i>렌더링</legend>
+        <dl class="summary"></dl>
+        <button type="button" class="btn fill render-btn">고품질 렌더링 <span class="arr">→</span></button>
+        <p class="note">경로 추적(Path Tracing)으로 빛의 반사와 그림자를 계산해 사진에 가까운 이미지를 만듭니다. WebGPU를 지원하는 최신 크롬·엣지·사파리에서 가장 좋은 결과를 볼 수 있습니다.</p>
+        <div class="btns">
+          <button type="button" class="btn share-btn">이 사양 링크 복사</button>
+        </div>
+      </fieldset>
+    </form>
+  </aside>
+</main>
+
+<dialog id="result" aria-labelledby="result-title">
+  <div class="result-box">
+    <p class="eyebrow">Rendered Mockup</p>
+    <h2 id="result-title">당신의 <em>테이블</em></h2>
+    <div class="result-progress"><span></span></div>
+    <p class="result-status" role="status"></p>
+    <img alt="렌더링된 테이블 목업" hidden>
+    <dl class="summary"></dl>
+    <div class="btns">
+      <a class="btn fill dl-btn" download="soheejae-table.png" hidden>이미지 저장 <span class="arr">→</span></a>
+      <a class="btn sms-btn">이 사양으로 문자 상담</a>
+      <a class="btn" href="tel:052-283-1482">전화 상담</a>
+      <button type="button" class="btn close-btn">닫기</button>
+    </div>
+    <p class="note">화면의 목업은 참고용입니다. 우드슬랩은 원목마다 결과 형태가 모두 달라, 실제 판재는 전시장에서 직접 보고 고르실 수 있습니다.</p>
+  </div>
+</dialog>
+
+<script src="common.js?v=6"></script>
+<script type="module" src="studio.js?v=6"></script>
+</body>
+</html>
