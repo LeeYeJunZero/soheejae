@@ -24,7 +24,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
     if (!reduce) requestAnimationFrame(tick);
   });
 }), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
-SITE.reveal = (root = document) => $$(".rv", root).forEach(el => io.observe(el));
+SITE.reveal = (root = document) => $$(".rv,.mask", root).forEach(el => io.observe(el));
 
 /* scroll: progress, header, parallax + page hooks */
 let lastY = 0, ticking = false;
@@ -71,6 +71,8 @@ SITE.slider = el => {
 };
 
 addEventListener("DOMContentLoaded", () => {
+  $$(".slider .slides, .trio .ph, .wview").forEach(el => el.classList.add("mask"));
+  $$(".stats>div, .pillars>div, .why-grid>div").forEach(el => el.dataset.tilt = "");
   SITE.reveal();
   $$(".slider").forEach(SITE.slider);
   SITE.update();
@@ -88,4 +90,34 @@ addEventListener("DOMContentLoaded", () => {
     (function loop() { cx += (mx - cx) * .15; cy += (my - cy) * .15; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
     document.addEventListener("mouseover", e => { const t = e.target.closest("[data-cursor]"); c.classList.toggle("big", !!t); c.textContent = t ? t.dataset.cursor : ""; });
   }
+
+  if (reduce) return;
+  /* marquee: 기본 속도로 흐르다가 스크롤 속도만큼 빨라지고 기울어짐 */
+  const mq = $(".marquee div");
+  if (mq) {
+    let x = 0, v = 0, py = scrollY;
+    (function run() {
+      v += ((scrollY - py) - v) * .1; py = scrollY;
+      x -= .6 + Math.min(Math.abs(v), 60) * .25;
+      const half = mq.scrollWidth / 2; if (-x >= half) x += half;
+      mq.style.transform = `translateX(${x}px) skewX(${Math.max(-12, Math.min(12, -v * .3))}deg)`;
+      requestAnimationFrame(run);
+    })();
+  }
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  /* magnetic buttons */
+  $$(".btn, .s-btn").forEach(b => {
+    b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    b.addEventListener("mouseleave", () => b.style.transform = "");
+  });
+  /* 3D tilt */
+  document.addEventListener("mousemove", e => {
+    const t = e.target.closest("[data-tilt]"); if (!t) return;
+    const r = t.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+    t.style.transform = `perspective(1000px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) scale(1.015)`;
+  });
+  document.addEventListener("mouseout", e => { const t = e.target.closest("[data-tilt]"); if (t && !t.contains(e.relatedTarget)) t.style.transform = ""; });
+  /* hero mouse parallax */
+  const hw = $(".hero .wrap");
+  if (hw) $(".hero").addEventListener("mousemove", e => { hw.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px,${(e.clientY / innerHeight - .5) * -10}px)`; });
 });
