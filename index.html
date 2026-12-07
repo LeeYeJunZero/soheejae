@@ -3,222 +3,227 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>소희재 | 울산 우드슬랩·맞춤 원목가구</title>
+<title>소희재 SOHEEJAE | 울산 우드슬랩·맞춤 원목가구</title>
 <meta name="description" content="울산 북구 명촌 우드슬랩·맞춤 원목가구 전문 스튜디오 소희재. 원목 수입부터 직영공장 제작, 배송까지 직접 책임집니다. 052-283-1482">
-<meta property="og:title" content="소희재 | 울산 우드슬랩·맞춤 원목가구">
+<meta property="og:title" content="소희재 SOHEEJAE | 울산 우드슬랩·맞춤 원목가구">
 <meta property="og:description" content="세상에 단 하나뿐인 당신만의 테이블을 디자인합니다.">
 <meta property="og:image" content="img/222642127523.jpg">
+<meta name="theme-color" content="#14110e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root { --ink:#2b231d; --wood:#8a5a36; --cream:#f6f1ea; --line:#e3d9cc; --muted:#6f6359; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:"Noto Sans KR",sans-serif; color:var(--ink); background:#fff; line-height:1.7; word-break:keep-all; }
-  img { display:block; max-width:100%; }
-  a { color:inherit; }
-  h1,h2,h3 { font-family:"Noto Serif KR",serif; font-weight:700; line-height:1.35; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  section { padding:96px 0; }
-  .eyebrow { color:var(--wood); font-size:.85rem; letter-spacing:.2em; font-weight:500; margin-bottom:12px; }
-  h2 { font-size:clamp(1.6rem,3.5vw,2.3rem); margin-bottom:20px; }
-  .lead { color:var(--muted); max-width:640px; }
-
-  header { position:fixed; inset:0 0 auto; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .logo { font-family:"Noto Serif KR",serif; font-size:1.35rem; font-weight:700; text-decoration:none; }
-  .logo small { font-family:"Noto Sans KR",sans-serif; font-size:.7rem; color:var(--muted); margin-left:8px; font-weight:400; }
-  nav a { text-decoration:none; margin-left:24px; font-size:.95rem; }
-  nav a:hover { color:var(--wood); }
-
-  .hero { position:relative; min-height:100vh; display:flex; align-items:flex-end; color:#fff; padding:0 0 12vh;
-    background:linear-gradient(to top,rgba(25,18,12,.8),rgba(25,18,12,.15) 60%), url(img/222642127523.jpg) center/cover; }
-  .hero h1 { font-size:clamp(2rem,5.5vw,3.6rem); margin:12px 0 18px; }
-  .hero p { font-size:1.1rem; opacity:.92; max-width:560px; }
-  .hero .eyebrow { color:#e9c9a6; }
-  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
-  .btn { display:inline-block; padding:14px 28px; border-radius:2px; text-decoration:none; font-weight:500; background:var(--wood); color:#fff; }
-  .btn.ghost { background:transparent; border:1px solid currentColor; }
-  .btn:hover { filter:brightness(1.1); }
-
-  .points { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:48px; }
-  .points div { border-top:2px solid var(--wood); padding-top:20px; }
-  .points b { display:block; font-family:"Noto Serif KR",serif; font-size:1.2rem; margin-bottom:8px; }
-  .points p { color:var(--muted); font-size:.95rem; }
-
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
-  .split img { aspect-ratio:4/5; object-fit:cover; width:100%; }
-
-  .bg { background:var(--cream); }
-  .woods { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:40px; }
-  .woods div { background:var(--cream); padding:24px; }
-  .woods h3 { font-size:1.1rem; margin-bottom:6px; }
-  .woods h3 span { font-family:"Noto Sans KR",sans-serif; font-size:.75rem; color:var(--wood); font-weight:500; margin-left:6px; }
-  .woods p { font-size:.9rem; color:var(--muted); }
-
-  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
-  .gallery a { position:relative; display:block; overflow:hidden; text-decoration:none; aspect-ratio:1; background:var(--cream); }
-  .gallery img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
-  .gallery a:hover img { transform:scale(1.05); }
-  .gallery span { position:absolute; inset:auto 0 0; padding:28px 16px 14px; color:#fff; font-size:.92rem; background:linear-gradient(transparent,rgba(0,0,0,.65)); }
-  .more { text-align:center; margin-top:40px; }
-  .more .btn { background:var(--ink); }
-
-  .steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:40px; counter-reset:s; }
-  .steps li { counter-increment:s; }
-  .steps li::before { content:"0" counter(s); display:block; font-family:"Noto Serif KR",serif; font-size:2rem; color:var(--wood); margin-bottom:8px; }
-  .steps b { display:block; margin-bottom:4px; }
-  .steps p { color:var(--muted); font-size:.92rem; }
-
-  .contact { background:var(--ink); color:#efe6dc; }
-  .contact h2 { color:#fff; }
-  .contact dl { display:grid; grid-template-columns:90px 1fr; gap:14px 0; margin:32px 0; font-size:1.05rem; }
-  .contact dt { color:#c9a985; }
-  .contact a { text-decoration:none; }
-  .contact .btn.ghost { color:#fff; }
-
-  footer { background:#1e1813; color:#8f8276; font-size:.85rem; padding:28px 0; }
-
-  .call { position:fixed; right:20px; bottom:20px; z-index:20; display:none; background:var(--wood); color:#fff; text-decoration:none; padding:14px 22px; border-radius:40px; box-shadow:0 6px 20px rgba(0,0,0,.25); font-weight:700; }
-
-  @media (max-width:860px) {
-    nav { display:none; }
-    section { padding:72px 0; }
-    .points, .split { grid-template-columns:1fr; }
-    .split img { aspect-ratio:4/3; }
-    .gallery { grid-template-columns:repeat(2,1fr); gap:8px; }
-    .steps { grid-template-columns:repeat(2,1fr); }
-    .call { display:block; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-mark">
+    <b><span>소</span><span>희</span><span>재</span></b>
+    <i>SOHEEJAE</i>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">소희재<small>WOOD SLAB STUDIO</small></a>
-    <nav>
-      <a href="#about">소개</a>
+    <a class="logo" href="#top"><b>소희재</b><i>SOHEEJAE</i></a>
+    <nav id="nav">
+      <a href="#about">브랜드</a>
+      <a href="#showroom">전시장</a>
       <a href="#woods">수종</a>
       <a href="#works">작업 사례</a>
       <a href="#process">제작 과정</a>
-      <a href="#contact">오시는 길</a>
+      <a href="#contact">문의</a>
     </nav>
+    <button class="menu-btn" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
+<main>
 <section class="hero" id="top">
+  <div class="hero-img" data-speed=".25"></div>
   <div class="wrap">
-    <p class="eyebrow">ULSAN · WOOD SLAB &amp; CUSTOM FURNITURE</p>
-    <h1>세상에 단 하나뿐인<br>당신만의 테이블</h1>
-    <p>자연이 빚은 단 하나의 예술, 우드슬랩.<br>원목 수입부터 직접 제작까지, 공간의 품격을 더하는 프리미엄 통원목 테이블을 제안합니다.</p>
-    <div class="btns">
-      <a class="btn" href="tel:052-283-1482">전화 상담 052-283-1482</a>
-      <a class="btn ghost" href="#works">작업 사례 보기</a>
+    <p class="eyebrow">Wood Slab Studio · Ulsan</p>
+    <h1><span class="line"><span>세상에 단 하나뿐인</span></span><span class="line"><span>당신만의 <em>테이블</em></span></span></h1>
+    <div class="hero-foot">
+      <p>자연이 빚은 단 하나의 예술, 우드슬랩.<br>원목 수입부터 직접 제작까지, 공간의 품격을 더하는 프리미엄 통원목 테이블을 제안합니다.</p>
+      <div class="btns">
+        <a class="btn fill" href="#contact">상담 예약 <span class="arr">→</span></a>
+        <a class="btn" href="#works">작업 사례</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Walnut</span><span>English Walnut</span><span>White Oak</span><span>Zelkova</span><span>Pecan</span><span>Raintree</span><span>Camphor</span><span>Teak</span><span>New Pine</span>
+  <span>Walnut</span><span>English Walnut</span><span>White Oak</span><span>Zelkova</span><span>Pecan</span><span>Raintree</span><span>Camphor</span><span>Teak</span><span>New Pine</span>
+</div></div>
+
+<section class="statement" id="about">
+  <div class="wrap">
+    <p class="eyebrow rv">Our Philosophy</p>
+    <h2 class="rv" style="margin-bottom:48px">수입부터 제작, 배송까지<br><em>소희재</em>가 직접 책임집니다</h2>
+    <p class="split">소희재는 테이블을 직수입해 되파는 곳이 아닙니다. 원목을 직접 들여와 직영공장에서 자연 바람으로 건조하고, 한 장 한 장 다듬어 당신의 공간까지 옮깁니다. 같은 나무는 없기에, 같은 테이블도 없습니다.</p>
+    <div class="trio">
+      <figure class="rv"><div class="ph"><img src="img/223776152177.jpg" alt="북미산 월넛 창가 테이블" data-speed=".06" loading="lazy"></div><figcaption>i. Walnut, crafted to fit</figcaption></figure>
+      <figure class="rv rv-d1"><div class="ph"><img src="img/223380021586.jpg" alt="레인트리 3600 대형 테이블" data-speed=".1" loading="lazy"></div><figcaption>ii. Raintree, 3600mm</figcaption></figure>
+      <figure class="rv rv-d2"><div class="ph"><img src="img/223412276149.jpg" alt="티크 내추럴 테이블 상판" data-speed=".14" loading="lazy"></div><figcaption>iii. Teak, natural edge</figcaption></figure>
+    </div>
+    <div class="stats">
+      <div class="rv"><b><span data-count="2019">2019</span></b><span>울산 명촌에서 시작한 소희재</span></div>
+      <div class="rv rv-d1"><b><span data-count="9">9</span><small>종</small></b><span>엄선한 프리미엄 수종</span></div>
+      <div class="rv rv-d2"><b><span data-count="3600">3,600</span><small>mm</small></b><span>대형 테이블까지 맞춤 제작</span></div>
+      <div class="rv rv-d3"><b>0</b><span>중간 유통 마진, 거품 없는 가격</span></div>
     </div>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap">
-    <p class="eyebrow">ABOUT</p>
-    <h2>수입부터 제작, 배송까지<br>소희재가 직접 책임집니다</h2>
-    <p class="lead">소희재는 테이블을 직수입해 되파는 곳이 아닙니다. 원목을 직접 들여와 경주 직영공장에서 자연 건조·가공하고, 고객님 공간에 맞춰 제작해 배송까지 마칩니다.</p>
-    <div class="points">
-      <div><b>거품 없는 가격</b><p>직영공장 운영으로 중간 유통 마진이 없습니다. 좋은 수종을 인터넷 쇼핑몰보다 합리적으로 만나보세요.</p></div>
-      <div><b>울산 최대 규모 전시장</b><p>울산 명촌 전시장에서 수십 장의 우드슬랩을 직접 보고, 만지고, 고르실 수 있습니다.</p></div>
-      <div><b>공간에 꼭 맞춘 제작</b><p>창가용 폭 500mm 테이블부터 3600mm 대형 테이블까지, 원하는 사이즈와 다리 형태로 맞춤 제작합니다.</p></div>
+<section id="showroom">
+  <div class="wrap show">
+    <div class="slider rv" role="region" aria-roledescription="carousel" aria-label="전시장과 공장 사진">
+      <div class="slides" data-cursor="DRAG">
+        <img src="img/222597040721.jpg" alt="울산 명촌 소희재 우드슬랩 전시장 내부" data-en="Showroom" data-ko="울산 명촌 전시장">
+        <img src="img/222622417729.jpg" alt="전시장의 라이브엣지 화이트 오크 테이블" data-en="Live Edge" data-ko="라이브엣지 화이트 오크">
+        <img src="img/223229760862.jpg" alt="전시장에 세워둔 캄포 우드슬랩 판재" data-en="Slabs" data-ko="엄선한 캄포 판재">
+        <img src="img/222629165917.jpg" alt="촘촘한 결의 라이브엣지 느티나무" data-en="Grain" data-ko="촘촘한 느티나무 결">
+        <img src="img/222651102088.jpg" alt="경주 외동읍 소희재 직영공장 원목 야적장" data-en="Factory" data-ko="경주 직영공장 자연 건조">
+        <div class="s-cap" aria-live="polite"></div>
+      </div>
+      <div class="s-ctrl">
+        <span class="s-num"><b>01</b> / 05</span>
+        <span class="s-bar"><span></span></span>
+        <span><button class="s-btn s-prev" aria-label="이전 사진">&lt;</button><button class="s-btn s-next" aria-label="다음 사진">&gt;</button></span>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="bg">
-  <div class="wrap split">
-    <img src="img/222597040721.jpg" alt="울산 명촌 소희재 우드슬랩 전시장 내부" loading="lazy">
     <div>
-      <p class="eyebrow">SHOWROOM &amp; FACTORY</p>
-      <h2>직접 보고 고르는<br>통원목 한 장</h2>
-      <p class="lead">우드슬랩은 같은 수종이라도 결과 색, 라이브엣지(자연 그대로의 가장자리)가 모두 다릅니다. 사진으로는 다 담기지 않는 나뭇결을 전시장에서 직접 확인하세요. 테이블뿐 아니라 우드 선반, 파티션, 책장, 벤치와 원목 소품도 함께 제작합니다.</p>
-      <div class="btns"><a class="btn" href="#contact">전시장 방문 안내</a></div>
+      <p class="eyebrow rv">Showroom &amp; Factory</p>
+      <h2 class="rv">직접 보고, 만지고,<br><em>고르는</em> 한 장의 원목</h2>
+      <p class="lead rv">같은 수종이라도 결과 색, 라이브엣지(자연 그대로의 가장자리)는 모두 다릅니다. 사진으로 다 담기지 않는 나뭇결을 울산 최대 규모 전시장에서 확인하세요.</p>
+      <ul class="feat">
+        <li class="rv"><i>i.</i><div><b>울산 최대 규모 전시장</b><span>명촌 전시장에 수십 장의 우드슬랩이 상시 전시되어 있습니다.</span></div></li>
+        <li class="rv"><i>ii.</i><div><b>경주 직영공장</b><span>자연 건조부터 평작업, 마감까지 장비를 갖춘 공장에서 직접 제작합니다.</span></div></li>
+        <li class="rv"><i>iii.</i><div><b>테이블 그 이상</b><span>우드 선반, 파티션, 책장, 벤치, 원목 소품까지 함께 제작합니다.</span></div></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="woods">
+<section class="woods-sec" id="woods">
   <div class="wrap">
-    <p class="eyebrow">WOOD</p>
-    <h2>소희재가 다루는 수종</h2>
-    <p class="lead">수종마다 색감과 결, 강도가 다릅니다. 공간 분위기와 쓰임에 맞는 나무를 상담해 드립니다.</p>
+    <p class="eyebrow rv">The Woods</p>
+    <h2 class="rv">나무마다 다른 <em>표정</em></h2>
+    <p class="lead rv">수종마다 색감과 결, 강도가 다릅니다. 공간의 분위기와 쓰임에 맞는 나무를 함께 고릅니다.</p>
     <div class="woods">
-      <div><h3>월넛<span>Walnut</span></h3><p>깊고 고급스러운 짙은 갈색. 모던한 공간에 가장 많이 찾는 수종입니다.</p></div>
-      <div><h3>잉글리쉬 월넛<span>English Walnut</span></h3><p>월넛의 뿌리격 순수 혈통. 일본 경매시장에서 들여온 귀한 수종입니다.</p></div>
-      <div><h3>화이트 오크<span>White Oak</span></h3><p>밝고 단정한 결. 내추럴·북유럽 인테리어와 잘 어울립니다.</p></div>
-      <div><h3>느티나무<span>Zelkova</span></h3><p>촘촘하고 화려한 무늬. 탄화 마감으로 깊은 색을 내기도 합니다.</p></div>
-      <div><h3>피칸<span>Pecan</span></h3><p>단단하고 내구성이 높으며, 황갈색에서 붉은 갈색까지 독특한 색감.</p></div>
-      <div><h3>레인트리<span>Raintree</span></h3><p>넓고 웅장한 판재. 대형 다이닝·회의 테이블에 좋습니다.</p></div>
-      <div><h3>캄포<span>Camphor</span></h3><p>은은한 향과 부드러운 결을 가진 녹나무 계열 수종.</p></div>
-      <div><h3>티크<span>Teak</span></h3><p>최고급 원목. 기름기가 많아 습기와 변형에 강합니다.</p></div>
-      <div><h3>뉴송<span>New Pine</span></h3><p>고른 나뭇결과 합리적 가격. 학교·카페 등 단체 납품에 적합합니다.</p></div>
+      <ul class="wlist rv" role="list"></ul>
+      <figure class="wview rv"><figcaption></figcaption></figure>
     </div>
   </div>
 </section>
 
 <section id="works">
   <div class="wrap">
-    <p class="eyebrow">WORKS</p>
-    <h2>작업 사례</h2>
-    <p class="lead">고객님 댁과 공간에 자리 잡은 소희재 테이블입니다. 사진을 누르면 블로그 원문으로 이동합니다.</p>
-    <div class="gallery">
-      <a href="https://blog.naver.com/sjin1482/222642127523" target="_blank" rel="noopener"><img src="img/222642127523.jpg" alt="" loading="lazy"><span>월넛 · 전원주택 배송</span></a>
-      <a href="https://blog.naver.com/sjin1482/223776152177" target="_blank" rel="noopener"><img src="img/223776152177.jpg" alt="" loading="lazy"><span>모노넛 월넛 · 창가 테이블 1900×500</span></a>
-      <a href="https://blog.naver.com/sjin1482/222932799566" target="_blank" rel="noopener"><img src="img/222932799566.jpg" alt="" loading="lazy"><span>뉴송 · 중학교 주문제작 납품</span></a>
-      <a href="https://blog.naver.com/sjin1482/223380021586" target="_blank" rel="noopener"><img src="img/223380021586.jpg" alt="" loading="lazy"><span>레인트리 3600 · 배송 후기</span></a>
-      <a href="https://blog.naver.com/sjin1482/222658465617" target="_blank" rel="noopener"><img src="img/222658465617.jpg" alt="" loading="lazy"><span>느티 탄화 테이블 · 배송 후기</span></a>
-      <a href="https://blog.naver.com/sjin1482/223517239595" target="_blank" rel="noopener"><img src="img/223517239595.jpg" alt="" loading="lazy"><span>잉글리쉬 월넛</span></a>
-      <a href="https://blog.naver.com/sjin1482/223768644103" target="_blank" rel="noopener"><img src="img/223768644103.jpg" alt="" loading="lazy"><span>피칸 우드슬랩 식탁</span></a>
-      <a href="https://blog.naver.com/sjin1482/222622417729" target="_blank" rel="noopener"><img src="img/222622417729.jpg" alt="" loading="lazy"><span>라이브엣지 화이트 오크</span></a>
-      <a href="https://blog.naver.com/sjin1482/223618364257" target="_blank" rel="noopener"><img src="img/223618364257.jpg" alt="" loading="lazy"><span>독서 테이블 · 의자</span></a>
+    <div class="works-head">
+      <div>
+        <p class="eyebrow rv">Selected Works</p>
+        <h2 class="rv">공간에 자리 잡은<br><em>소희재</em> 테이블</h2>
+      </div>
+      <a class="btn rv" href="https://blog.naver.com/sjin1482" target="_blank" rel="noopener">블로그에서 더 보기 <span class="arr">→</span></a>
     </div>
-    <div class="more"><a class="btn" href="https://blog.naver.com/sjin1482" target="_blank" rel="noopener">블로그에서 더 보기</a></div>
+    <div class="grid"></div>
   </div>
 </section>
 
-<section id="process" class="bg">
+<section class="process" id="process">
   <div class="wrap">
-    <p class="eyebrow">PROCESS</p>
-    <h2>제작 과정</h2>
+    <p class="eyebrow rv">Process</p>
+    <h2 class="rv">상담부터 설치까지,<br><em>한 손</em>으로 완성합니다</h2>
     <ol class="steps">
-      <li><b>상담</b><p>전화 또는 전시장 방문으로 공간, 용도, 예산을 알려주세요.</p></li>
-      <li><b>원목 선택</b><p>전시장에서 수종과 판재를 직접 보고 고릅니다.</p></li>
-      <li><b>맞춤 제작</b><p>직영공장에서 사이즈 재단, 평작업, 마감, 다리 제작을 진행합니다.</p></li>
-      <li><b>배송·설치</b><p>고객님 공간까지 직접 배송하고 설치해 드립니다.</p></li>
+      <li><i>01</i><b>상담</b><p>전화 또는 전시장 방문으로 공간, 용도, 예산을 알려주세요.</p></li>
+      <li><i>02</i><b>원목 선택</b><p>전시장에서 수종과 판재를 직접 보고 고릅니다.</p></li>
+      <li><i>03</i><b>맞춤 제작</b><p>직영공장에서 재단, 평작업, 마감, 다리 제작을 진행합니다.</p></li>
+      <li><i>04</i><b>배송·설치</b><p>고객님 공간까지 직접 배송하고 설치해 드립니다.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section class="contact" id="contact">
+  <div class="contact-bg" data-speed=".12"></div>
   <div class="wrap">
-    <p class="eyebrow">CONTACT</p>
-    <h2>전시장에서 만나요</h2>
-    <dl>
-      <dt>주소</dt><dd>울산광역시 북구 명촌로 4</dd>
-      <dt>전화</dt><dd><a href="tel:052-283-1482">052-283-1482</a></dd>
-      <dt>휴대폰</dt><dd><a href="tel:010-3679-1482">010-3679-1482</a></dd>
-      <dt>블로그</dt><dd><a href="https://blog.naver.com/sjin1482" target="_blank" rel="noopener">blog.naver.com/sjin1482</a></dd>
+    <p class="eyebrow rv">Visit &amp; Contact</p>
+    <p class="big rv">전시장에서<br>당신의 나무를 만나보세요.</p>
+    <a class="tel rv" href="tel:052-283-1482">052 · 283 · 1482</a>
+    <dl class="info">
+      <div class="rv"><dt>ADDRESS</dt><dd>울산광역시 북구 명촌로 4, 1층<p class="hours">주차장 완비</p></dd></div>
+      <div class="rv"><dt>HOURS</dt><dd>AM 10:30 – PM 8:30<p class="hours">매주 월요일 휴무 · 전화 상담 환영</p></dd></div>
+      <div class="rv rv-d1"><dt>MOBILE</dt><dd><a href="tel:010-3679-1482">010-3679-1482</a></dd></div>
+      <div class="rv rv-d2"><dt>BLOG</dt><dd><a href="https://blog.naver.com/sjin1482" target="_blank" rel="noopener">blog.naver.com/sjin1482</a></dd></div>
     </dl>
-    <div class="btns">
-      <a class="btn" href="tel:052-283-1482">전화 걸기</a>
-      <a class="btn ghost" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EB%AA%85%EC%B4%8C%EB%A1%9C%204" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+    <div class="btns rv">
+      <a class="btn fill" href="tel:052-283-1482">전화 상담 <span class="arr">→</span></a>
+      <a class="btn" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EB%AA%85%EC%B4%8C%EB%A1%9C%204" target="_blank" rel="noopener">네이버 지도 <span class="arr">→</span></a>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="wrap">© 소희재 · 울산 우드슬랩·맞춤가구 전문 스튜디오 · 울산광역시 북구 명촌로 4 · 052-283-1482</div>
-</footer>
+<footer><div class="wrap"><span>© SOHEEJAE · 울산 우드슬랩·맞춤가구 전문 스튜디오</span><span>울산광역시 북구 명촌로 4 · 052-283-1482</span></div></footer>
 
-<a class="call" href="tel:052-283-1482" aria-label="소희재에 전화하기">📞 전화 상담</a>
+<a class="call" href="tel:052-283-1482" aria-label="소희재에 전화하기">☎ 전화 상담</a>
 
+<script src="works.js"></script>
+<script src="common.js"></script>
+<script>
+const WOODS = [
+  ["월넛","Walnut","222642127523","깊고 고급스러운 짙은 갈색. 사용할수록 색이 차분하게 깊어집니다."],
+  ["잉글리쉬 월넛","English Walnut","223517239595","월넛의 뿌리격 순수 혈통. 일본 경매시장에서 낙찰받아 들여온 귀한 수종입니다."],
+  ["화이트 오크","White Oak","222622417729","오크 중 가장 밝은 단면. 오염과 스크래치에 강해 실용적인 고급 수종입니다."],
+  ["느티나무","Zelkova","222629165917","촘촘하고 화려한 무늬. 탄화 처리로 깊은 색과 높은 내구성을 더합니다."],
+  ["피칸","Pecan","223768644103","단단하고 내구성이 높으며, 황갈색에서 붉은 갈색까지 독특한 색감."],
+  ["레인트리","Raintree","223380021586","넓고 웅장한 판재. 3600mm 대형 다이닝·회의 테이블에 좋습니다."],
+  ["캄포","Camphor","223229760862","은은한 향과 부드러운 결을 가진 녹나무 계열 수종."],
+  ["티크","Teak","223412276149","최고급 원목으로 꼽히며, 습기와 변형에 강합니다."],
+  ["뉴송","New Pine","222932799566","고른 나뭇결과 합리적 가격. 학교·카페 단체 납품에 적합합니다."],
+];
+const img = id => `img/${id}.jpg`;
+
+/* woods */
+const list = $(".wlist"), view = $(".wview"), cap = $("figcaption", view);
+WOODS.forEach(([ko, en, id, d], i) => {
+  list.insertAdjacentHTML("beforeend", `<li><button aria-pressed="false"><i>${String(i + 1).padStart(2, "0")}</i><b>${ko}</b><em>${en}</em><span class="desc">${d}</span></button></li>`);
+  view.insertAdjacentHTML("afterbegin", `<img src="${img(id)}" alt="${ko} 우드슬랩" loading="lazy">`);
+});
+const wImgs = $$("img", view).reverse(), wBtns = $$("button", list);
+const pick = i => {
+  wBtns.forEach((b, j) => { b.classList.toggle("on", i === j); b.setAttribute("aria-pressed", i === j); });
+  wImgs.forEach((m, j) => m.classList.toggle("on", i === j));
+  cap.textContent = WOODS[i][1];
+};
+wBtns.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("mouseenter", () => matchMedia("(hover:hover)").matches && pick(i)); });
+pick(0);
+
+/* works → 상세 페이지 */
+$(".grid").innerHTML = WORKS.map((w, i) =>
+  `<a class="g${i + 1} rv" href="work.html?id=${w.id}" data-cursor="VIEW"><img src="${img(w.id)}" alt="${w.ko}" loading="lazy"><span class="cap"><i>${w.en}</i><b>${w.ko}</b></span></a>`).join("");
+
+/* statement: 단어별로 감싸 스크롤에 따라 밝힘 */
+const st = $(".statement .split");
+st.innerHTML = st.textContent.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+const words = $$(".w", st), steps = $(".steps"), stepLis = $$("li", steps);
+SITE.hooks.push(vh => {
+  if (!reduce) {
+    const sr = st.getBoundingClientRect(), sp = Math.min(Math.max((vh * .85 - sr.top) / (sr.height + vh * .3), 0), 1);
+    words.forEach((w, i) => w.classList.toggle("on", i / words.length < sp));
+  }
+  const pr = steps.getBoundingClientRect(), pp = Math.min(Math.max((vh * .75 - pr.top) / (pr.height + 40), 0), 1);
+  steps.style.setProperty("--p", pp);
+  stepLis.forEach((li, i) => li.classList.toggle("on", pp >= i / stepLis.length + .02));
+});
+</script>
 </body>
 </html>

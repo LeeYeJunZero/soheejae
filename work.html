@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업 사례 | 소희재 SOHEEJAE</title>
+<meta name="description" content="소희재 우드슬랩·맞춤 원목가구 작업 사례">
+<meta name="theme-color" content="#14110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>소희재</b><i>SOHEEJAE</i></a>
+    <nav id="nav">
+      <a href="index.html#about">브랜드</a>
+      <a href="index.html#showroom">전시장</a>
+      <a href="index.html#woods">수종</a>
+      <a href="index.html#works">작업 사례</a>
+      <a href="index.html#process">제작 과정</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <button class="menu-btn" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="work"></main>
+
+<footer><div class="wrap"><span>© SOHEEJAE · 울산 우드슬랩·맞춤가구 전문 스튜디오</span><span>울산광역시 북구 명촌로 4 · 052-283-1482</span></div></footer>
+<a class="call" href="tel:052-283-1482" aria-label="소희재에 전화하기">☎ 전화 상담</a>
+
+<script src="works.js"></script>
+<script src="common.js"></script>
+<script>
+const i = Math.max(0, WORKS.findIndex(w => w.id === new URLSearchParams(location.search).get("id")));
+const w = WORKS[i], no = String(i + 1).padStart(2, "0");
+const prev = WORKS[(i - 1 + WORKS.length) % WORKS.length], next = WORKS[(i + 1) % WORKS.length];
+const pics = Array.from({ length: w.n }, (_, k) => `img/works/${w.id}_${k + 1}.jpg`);
+document.title = `${w.ko} | 소희재 SOHEEJAE`;
+
+$("#work").innerHTML = `
+<section class="hero w-hero">
+  <div class="hero-img" data-speed=".2"><img src="img/${w.id}.jpg" alt="${w.ko}"></div>
+  <div class="wrap">
+    <a class="back" href="index.html#works">← 작업 사례 전체</a>
+    <p class="eyebrow">Selected Work · No.${no} · ${w.en}</p>
+    <h1><span class="line"><span>${w.headline.split("<br>")[0]}</span></span><span class="line"><span>${w.headline.split("<br>")[1] || ""}</span></span></h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap w-intro">
+    <p class="lead rv">${w.lead}</p>
+    <dl class="spec rv rv-d1">${w.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="slider w-gallery rv" role="region" aria-roledescription="carousel" aria-label="${w.ko} 사진">
+      <div class="slides" data-cursor="DRAG">${pics.map((p, k) => `<img src="${p}" alt="${w.ko} 사진 ${k + 1}"${k ? ' loading="lazy"' : ""}>`).join("")}</div>
+      <div class="s-ctrl">
+        <span class="s-num"><b>01</b> / 01</span>
+        <span class="s-bar"><span></span></span>
+        <span><button class="s-btn s-prev" aria-label="이전 사진">&lt;</button><button class="s-btn s-next" aria-label="다음 사진">&gt;</button></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap story">
+    <h2 class="rv">The <em class="en">Story</em><br>${w.wood}, 그 공간의 이야기</h2>
+    <div>${w.story.map((p, k) => `<p class="rv${k ? " rv-d1" : ""}">${p}</p>`).join("")}<p class="src rv">— 소희재 작업 기록에서</p></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <p class="eyebrow rv">Why Soheejae</p>
+    <h2 class="rv">이 테이블이<br><em>특별한</em> 이유</h2>
+    <div class="why-grid">${w.why.map(([t, d], k) => `<div class="rv rv-d${k}"><i>0${k + 1}</i><b>${t}</b><p>${d}</p></div>`).join("")}</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg" data-speed=".12"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Your Table</p>
+    <p class="big rv">세상에 단 하나뿐인<br>당신의 테이블을 만나보세요.</p>
+    <div class="promise">
+      <div class="rv"><b>수입부터 배송까지 직영</b><span>원목 수입, 자연 건조, 제작, 배송까지 소희재가 직접 합니다. 중간 마진이 없습니다.</span></div>
+      <div class="rv rv-d1"><b>친환경 도료 마감</b><span>가족이 매일 손대는 표면이니까, 인체에 안전한 도료만 씁니다.</span></div>
+      <div class="rv rv-d2"><b>울산·경남 최대 규모</b><span>여러 수종을 사이즈별로 전시해, 실물을 보고 고를 수 있습니다.</span></div>
+    </div>
+    <a class="tel rv" href="tel:052-283-1482">052 · 283 · 1482</a>
+    <p class="hours rv">울산광역시 북구 명촌로 4, 1층 · AM 10:30 – PM 8:30 · 매주 월요일 휴무 · 주차장 완비</p>
+    <div class="btns rv" style="margin-top:40px">
+      <a class="btn fill" href="tel:052-283-1482">이 테이블 상담하기 <span class="arr">→</span></a>
+      <a class="btn" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EB%AA%85%EC%B4%8C%EB%A1%9C%204" target="_blank" rel="noopener">전시장 오시는 길 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="pager" role="navigation" aria-label="다른 작업 사례">
+  <a href="work.html?id=${prev.id}" data-cursor="PREV"><img src="img/${prev.id}.jpg" alt=""><i>← PREVIOUS</i><b>${prev.ko}</b></a>
+  <a href="work.html?id=${next.id}" data-cursor="NEXT"><img src="img/${next.id}.jpg" alt=""><i>NEXT →</i><b>${next.ko}</b></a>
+</div>`;
+</script>
+</body>
+</html>
