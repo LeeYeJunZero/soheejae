@@ -311,15 +311,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .pillars p{color:rgba(243,237,228,.7);font-size:.94rem}
 
 /* reveal effects */
-h2.rv,.craft-quote.rv,.big.rv{opacity:1;transform:translateY(36px);clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease),transform 1.4s var(--ease)}
-h2.rv.in,.craft-quote.rv.in,.big.rv.in{transform:none;clip-path:inset(-10% -5% -25% -5%)}
+/* 주의: 관찰 대상 요소에 clip-path로 면적을 0으로 만들면 IntersectionObserver가 영영 감지하지 못함 → clip-path 대신 opacity/blur/가림막 사용 */
+h2.rv,.craft-quote.rv,.big.rv{transform:translateY(40px);filter:blur(10px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),filter 1.4s var(--ease)}
+h2.rv.in,.craft-quote.rv.in,.big.rv.in{transform:none;filter:none}
 .eyebrow.rv{transform:none;letter-spacing:.7em;transition:opacity 1.2s var(--ease),letter-spacing 1.6s var(--ease)}
 .eyebrow.rv.in{letter-spacing:.32em}
 .eyebrow.rv::before{transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) .2s}
 .eyebrow.rv.in::before{transform:none}
-.mask{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease),opacity 1.2s var(--ease),transform 1.2s var(--ease)}
-.mask.in{clip-path:inset(0)}
-.grid a{transition:transform .6s var(--ease),opacity 1.2s var(--ease),clip-path 1.6s var(--ease)}
+.trio .ph{position:relative}
+.mask::before{content:"";position:absolute;inset:0;z-index:6;background:var(--mask-bg,var(--bg));transform-origin:top;transition:transform 1.6s var(--ease) .1s;pointer-events:none}
+.mask.in::before{transform:scaleY(0)}
+.woods-sec,.process,.why{--mask-bg:var(--bg2)}
+.grid a{transition:transform .6s var(--ease),opacity 1.2s var(--ease)}
 @media (max-width:960px){.stats,.pillars{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.stats,.pillars{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.mask,h2.rv,.craft-quote.rv,.big.rv{clip-path:none!important;transform:none!important}.statement .w{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.mask::before{display:none}h2.rv,.craft-quote.rv,.big.rv{filter:none!important;transform:none!important}.statement .w{opacity:1;filter:none;transform:none}}
